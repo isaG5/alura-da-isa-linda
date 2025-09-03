@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MC JVila</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Koulen&display=swap');
+
+    :root {
+      --primaria: #6C2DC7; /* roxo vibrante */
+      --secundaria: #FFD700; /* dourado */
+      --escuro: #0A0A0A;
+      --claro: #ffffff;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      background-color: var(--escuro);
+      color: var(--claro);
+    }
+
+    header {
+      background-color: var(--escuro);
+    }
+
+    .nav-link {
+      color: var(--secundaria);
+      font-weight: 600;
+    }
+
+    .inicio-fundo {
+      background-color: #111;
+      border-radius: 30px;
+      width: 100%;
+      height: auto;
+      padding: 40px;
+      margin: 0 auto;
+      position: relative;
+      color: var(--claro);
+      overflow: hidden;
+    }
+
+    .inicio-fundo img {
+      width: 100%;
+      border-radius: 20px;
+      max-height: 500px;
+      object-fit: cover;
+    }
+
+    .esquerda-conteudo {
+      margin-bottom: 20px;
+    }
+
+    .botao-inicio {
+      background-color: var(--secundaria);
+      color: var(--escuro);
+      border-radius: 30px;
+      border: none;
+      padding: 0.75rem 2rem;
+      font-weight: bold;
+      margin-top: 1rem;
+    }
+
+    h1, h2 {
+      font-family: 'Koulen', sans-serif;
+      color: var(--secundaria);
+    }
+
+    #galeria {
+      background-color: #111;
+      padding-bottom: 2rem;
+    }
+
+    .fundo-galeria img {
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+      margin-bottom: 1rem;
+    }
+
+    #contato {
+      background-color: #1c1c1c;
+      padding: 4rem 0;
+    }
+
+    .formulario {
+      background-color: #1c1c1c;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+      color: var(--claro);
+    }
+
+    .formulario button {
+      background-color: var(--secundaria);
+      border: none;
+      color: var(--escuro);
+      font-weight: bold;
+    }
+
+    footer {
+      background-color: #0a0a0a;
+      color: #ccc;
+      padding: 2rem 0;
+    }
+
+    .menu-acessibilidade {
+      position: fixed;
+      top: 2rem;
+      right: 20px;
+      z-index: 1000;
+    }
+
+    .rotacao-botao {
+      transform: rotate(-90deg);
+      transform-origin: right center;
+    }
+
+    .opcoes-acessibilidade {
+      margin-top: 10px;
+      display: none;
+      flex-direction: column;
+    }
+
+    .opcoes-acessibilidade.apresenta-lista {
+      display: flex;
+    }
+
+    .opcoes-acessibilidade button {
+      margin-bottom: 5px;
+    }
+
+    .alto-contraste {
+      background-color: #000;
+      color: #fff;
+    }
+
+    .alto-contraste .nav-link {
+      color: #FFD700;
+    }
+
+    .alto-contraste .formulario {
+      background: #000;
+      color: #fff;
+    }
+
+    .alto-contraste .btn-primary {
+      background: #FFD700;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <header class="p-5">
+    <nav class="container d-flex justify-content-between align-items-center">
+      <img src="https://midias.correiobraziliense.com.br/_midias/jpg/2025/01/14/675x450/1_ab67616100005174429158dfc6bed869b48f34d0-44709198.jpg?20250114133721?20250114133721" class="nav-img" alt="Logo MC JVila" loading="lazy" width="120">
+      <ul class="nav mt-3">
+        <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+        <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+        <li class="nav-item"><a class="nav-link" href="#galeria">Galeria</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+      </ul>
+      <div id="acessibilidade" class="menu-acessibilidade">
+        <button id="botao-acessibilidade" class="btn btn-primary fw-bold rotacao-botao" aria-expanded="false">acessibilidade</button>
+        <div id="opcoes-acessibilidade" class="opcoes-acessibilidade">
+          <button id="aumentar-fonte" class="btn btn-primary fw-bold">A+</button>
+          <button id="diminuir-fonte" class="btn btn-primary fw-bold">A-</button>
+          <button id="alterna-contraste" class="btn btn-primary fw-bold"><i class="bi bi-shadows"></i></button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container my-5">
+    <!-- Início -->
+    <section id="inicio" class="my-5 text-center">
+      <div class="inicio-fundo">
+        <div class="esquerda-conteudo">
+          <h1 class="display-4">Bem-vindo ao universo MC JVila</h1>
+          <a href="#sobre" class="btn botao-inicio">Quero conhecer!</a>
+        </div>
+        <img src="https://akamai.sscdn.co/uploadfile/letras/fotos/0/c/a/f/0caf5e0bbe13879b0c7d4e4dcec89f66.jpg" alt="MC JVila em destaque" loading="lazy">
+      </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre" class="my-5 pt-6 secao-sobre" tabindex="0">
+      <div class="container d-flex flex-wrap align-items-center">
+        <div class="col-md-4 text-center mb-3">
+          <img src="https://midias.correiobraziliense.com.br/_midias/jpg/2025/01/14/675x450/1_ab67616100005174429158dfc6bed869b48f34d0-44709198.jpg?20250114133721?20250114133721" class="rounded-pill" width="250" height="250" alt="Foto do MC JVila">
+        </div>
+        <div class="col-md-7">
+          <h2>Quem é MC JVila?</h2>
+          <p>
+            JONATHAN AUGUSTO DE CARVALHO, mais conhecido como MC JVila, nasceu na cidade de São Paulo, no bairro
+            da Vila Mariana :contentReference[oaicite:1]{index=1}. Ele se destacou na cena do funk com hits como “Pix ou presente misterioso”
+            e “365 Dias”, conquistando milhões de visualizações nas redes e no YouTube :contentReference[oaicite:2]{index=2}.
+            Seu estilo mistura humor, metáforas do cotidiano e uma conexão forte com o público.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeria -->
+    <section id="galeria" tabindex="0">
+      <h2 class="text-center pt-5">Galeria</h2>
+      <div class="container p-3 mt-3 fundo-galeria">
+        <div class="row justify-content-md-center">
+          <div class="col-md-4"><img src="https://t2.genius.com/unsafe/258x258/https%3A%2F%2Fimages.genius.com%2F2fe0e30a1b02e4f4bd607ac71f3b6b99.1000x1000x1.png" class="img-fluid rounded-5" alt="MC JVila cantando"></div>
+          <div class="col-md-4"><img src="https://gazetadasemana.com.br/images/noticias/227808/16052253_CAPA---PIR.jpg.jpg" class="img-fluid rounded-5" alt="MC JVila em estúdio"></div>
+        </div>
+        <div class="row mt-4 justify-content-md-center">
+          <div class="col-md-4"><img src="https://www.passeios.org/wp-content/uploads/2022/08/164814714714G.jpg" class="img-fluid rounded-5" alt="MC JVila com fãs"></div>
+          <div class="col-md-4"><img src="https://d106p58duwuiz5.cloudfront.net/event/cover/e150de341e547b8c2940b09fe9ee3d77.jpg" class="img-fluid rounded-5" alt="Show do MC JVila"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato">
+      <div class="container p-5 d-flex justify-content-center">
+        <div class="col-md-8 col-lg-10 formulario">
+          <h2 class="mb-3">Entre em contato</h2>
+          <form>
+            <div class="form-group mb-3">
+              <label for="nome">Nome</label>
+              <input type="text" id="nome" name="nome" class="form-control rounded-3 mt-1" placeholder="Digite seu nome completo">
+            </div>
+            <div class="form-group mb-3">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" class="form-control rounded-3 mt-1" placeholder="Digite seu email">
+            </div>
+            <div class="form-group mb-3">
+              <label for="mensagem">Mensagem</label>
+              <textarea id="mensagem" name="mensagem" class="form-control rounded-4 mt-2" rows="4" placeholder="Escreva sua mensagem"></textarea>
+            </div>
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg rounded-pill">Enviar mensagem</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center p-3 fst-italic">
+    <p>Acompanhe nas redes:</p>
+    <i class="bi bi-instagram"></i>
+    <i class="bi bi-tiktok"></i>
+    <i class="bi bi-youtube"></i>
+    <p class="mt-3">Desenvolvido por fãs. Projeto fictício sem fins comerciais.</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/scrollReveal.js/4.0.9/scrollreveal.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function(){
+      const botaoDeAcessibilidade = document.getElementById('botao-acessibilidade');
+      const opcoesDeAcessibilidade = document.getElementById('opcoes-acessibilidade');
+
+      botaoDeAcessibilidade.addEventListener('click', function (){
+        botaoDeAcessibilidade.classList.toggle('rotacao-botao');
+        opcoesDeAcessibilidade.classList.toggle('apresenta-lista');
+        const aberto = botaoDeAcessibilidade.getAttribute('aria-expanded') === 'true';
+        botaoDeAcessibilidade.setAttribute('aria-expanded', !aberto);
+      });
+
+      const aumentar = document.getElementById('aumentar-fonte');
+      const diminuir = document.getElementById('diminuir-fonte');
+      const contraste = document.getElementById('alterna-contraste');
+      let tamanho = 1;
+
+      aumentar.addEventListener('click', () => { tamanho += 0.1; document.body.style.fontSize = tamanho + 'rem'; });
+      diminuir.addEventListener('click', () => { tamanho -= 0.1; document.body.style.fontSize = tamanho + 'rem'; });
+      contraste.addEventListener('click', () => document.body.classList.toggle('alto-contraste'));
+
+      ScrollReveal().reveal('#inicio, #sobre, #galeria, #contato', { delay: 500 });
+    });
+  </script>
+</body>
+</html>
